@@ -1,0 +1,168 @@
+{
+  "entities": {
+    "siteConfig": {
+      "title": "Site Configuration",
+      "description": "Global settings for the website including SEO and tracking codes.",
+      "type": "object",
+      "properties": {
+        "siteName": { "type": "string" },
+        "logoUrl": { "type": "string" },
+        "contactEmail": { "type": "string" },
+        "contactPhone": { "type": "string" },
+        "address": { "type": "string" },
+        "facebookPixelId": { "type": "string" },
+        "googleAnalyticsId": { "type": "string" },
+        "gtmId": { "type": "string" },
+        "metaTitle": { "type": "string" },
+        "metaDescription": { "type": "string" },
+        "socialLinks": {
+          "type": "object",
+          "properties": {
+            "facebook": { "type": "string" },
+            "tiktok": { "type": "string" },
+            "youtube": { "type": "string" },
+            "instagram": { "type": "string" }
+          }
+        }
+      }
+    },
+    "heroSection": {
+      "title": "Hero Section",
+      "description": "Content for the homepage hero banner.",
+      "type": "object",
+      "properties": {
+        "title": { "type": "string" },
+        "subtitle": { "type": "string" },
+        "ctaText": { "type": "string" },
+        "ctaLink": { "type": "string" },
+        "videoUrl": { "type": "string" }
+      }
+    },
+    "service": {
+      "title": "Service",
+      "description": "A service offered by Keycee Media.",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string" },
+        "title": { "type": "string" },
+        "description": { "type": "string" },
+        "iconName": { "type": "string" },
+        "color": { "type": "string", "enum": ["cyan", "purple"] },
+        "features": {
+          "type": "array",
+          "items": { "type": "string" }
+        },
+        "path": { "type": "string" },
+        "order": { "type": "integer" },
+        "detailContent": {
+          "type": "object",
+          "properties": {
+            "painPoints": {
+              "type": "array",
+              "items": {
+                "type": "object",
+                "properties": {
+                  "text": { "type": "string" }
+                }
+              }
+            },
+            "solutions": {
+              "type": "array",
+              "items": {
+                "type": "object",
+                "properties": {
+                  "text": { "type": "string" }
+                }
+              }
+            },
+            "deliverables": {
+              "type": "array",
+              "items": {
+                "type": "object",
+                "properties": {
+                  "title": { "type": "string" },
+                  "iconName": { "type": "string" }
+                }
+              }
+            }
+          }
+        }
+      },
+      "required": ["title", "description"]
+    },
+    "lead": {
+      "title": "Lead",
+      "description": "Customer inquiries from contact forms.",
+      "type": "object",
+      "properties": {
+        "name": { "type": "string" },
+        "email": { "type": "string" },
+        "phone": { "type": "string" },
+        "service": { "type": "string" },
+        "message": { "type": "string" },
+        "budget": { "type": "string" },
+        "status": { "type": "string", "enum": ["new", "contacted", "closed", "lost"] },
+        "createdAt": { "type": "string", "format": "date-time" }
+      }
+    },
+    "media": {
+      "title": "Media Asset",
+      "description": "Uploaded images or videos.",
+      "type": "object",
+      "properties": {
+        "url": { "type": "string" },
+        "name": { "type": "string" },
+        "type": { "type": "string" },
+        "size": { "type": "integer" },
+        "uploadedAt": { "type": "string", "format": "date-time" }
+      }
+    },
+    "blogPost": {
+      "title": "Blog Post",
+      "description": "An article or news post.",
+      "type": "object",
+      "properties": {
+        "title": { "type": "string" },
+        "slug": { "type": "string" },
+        "content": { "type": "string" },
+        "excerpt": { "type": "string" },
+        "coverImage": { "type": "string" },
+        "author": { "type": "string" },
+        "category": { "type": "string" },
+        "tags": {
+          "type": "array",
+          "items": { "type": "string" }
+        },
+        "publishedAt": { "type": "string", "format": "date-time" },
+        "status": { "type": "string", "enum": ["draft", "published"] }
+      },
+      "required": ["title", "slug", "content"]
+    }
+  },
+  "firestore": {
+    "/config/site": {
+      "schema": "siteConfig",
+      "description": "Global site settings."
+    },
+    "/config/hero": {
+      "schema": "heroSection",
+      "description": "Homepage hero content."
+    },
+    "/services/{serviceId}": {
+      "schema": "service",
+      "description": "List of services."
+    },
+    "/leads/{leadId}": {
+      "schema": "lead",
+      "description": "Customer leads."
+    },
+    "/media/{mediaId}": {
+      "schema": "media",
+      "description": "Media library assets."
+    },
+    "/blogPosts/{postId}": {
+      "schema": "blogPost",
+      "description": "Blog articles."
+    }
+  }
+}
